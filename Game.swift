@@ -3,45 +3,40 @@ import Foundation
 struct Hero {
     var name: String
     var health: Int
-    var inventory: [String] = [] // MÓDULO 2: Array
+    var inventory: [String] = []
 }
 
 class DungeonMaster {
     var player: Hero
-    // MÓDULO 2: Lista de posibles enemigos en el juego
-    let monsters = ["Trasgo", "Orco", "Dragón Bebé", "Esqueleto"]
     
     init(playerName: String) {
         self.player = Hero(name: playerName, health: 100)
     }
     
-    func explore() {
-        print("\n🏰 \(player.name) explora la mazmorra...")
-        let event = Int.random(in: 1...3)
-        
-        if event == 1 {
-            let item = "Poción de Vida"
-            player.inventory.append(item) // Añadir al Array
-            print("🧪 ¡Encontraste una \(item)! Inventario: \(player.inventory)")
-        } else if event == 2 {
-            // Seleccionar un enemigo aleatorio del Array de monstruos
-            if let monster = monsters.randomElement() {
-                print("👹 ¡Un \(monster) aparece! Pierdes 20 de vida.")
-                player.health -= 20
+    // Función
+    func usarPocion() {
+        // 1. Verificamos si hay pociones (True o False)
+        if player.inventory.contains("Poción de Vida") {
+            
+            // Reto: Suma salud al jugador (ejemplo: +20)
+            player.health += +20
+            
+            print("🧪 ¡\(player.name) usó una poción! Ahora su salud es \(player.health)")
+            
+            // Quitamos la poción usada de la mochila
+            if let index = player.inventory.firstIndex(of: "Poción de Vida") {
+                player.inventory.remove(at: index)
             }
         } else {
-            print("💨 Solo escuchas el goteo del agua... nada ocurre.")
+            print("⚠️ ¡No tienes pociones en la mochila!")
         }
-        
-        showStats()
-    }
-    
-    func showStats() {
-        print("❤️ Vida: \(player.health) | 🎒 Mochila: \(player.inventory.count) objetos")
     }
 }
 
 let game = DungeonMaster(playerName: "Carolina")
-game.explore()
-game.explore()
-game.explore()
+
+// Simulamos que encuentras una poción
+game.player.inventory.append("Poción de Vida")
+
+// LLAMADA AL EJERCICIO:
+game.usarPocion()
