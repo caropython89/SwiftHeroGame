@@ -3,39 +3,44 @@ import Foundation
 struct Hero {
     var name: String
     var health: Int
-    var gold: Int
+    var inventory: [String] = [] // MÓDULO 2: Array
 }
 
 class DungeonMaster {
     var player: Hero
+    // MÓDULO 2: Lista de posibles enemigos en el juego
+    let monsters = ["Trasgo", "Orco", "Dragón Bebé", "Esqueleto"]
     
     init(playerName: String) {
-        self.player = Hero(name: playerName, health: 100, gold: 0)
+        self.player = Hero(name: playerName, health: 100)
     }
     
     func explore() {
-        print("\n🏰 \(player.name) camina por el pasillo...")
+        print("\n🏰 \(player.name) explora la mazmorra...")
         let event = Int.random(in: 1...3)
         
         if event == 1 {
-            print("💰 ¡Encontraste un cofre! +20 de oro.")
-            player.gold += 20
+            let item = "Poción de Vida"
+            player.inventory.append(item) // Añadir al Array
+            print("🧪 ¡Encontraste una \(item)! Inventario: \(player.inventory)")
         } else if event == 2 {
-            print("👹 ¡Un trasgo te atacó! -15 de vida.")
-            player.health -= 15
+            // Seleccionar un enemigo aleatorio del Array de monstruos
+            if let monster = monsters.randomElement() {
+                print("👹 ¡Un \(monster) aparece! Pierdes 20 de vida.")
+                player.health -= 20
+            }
         } else {
-            print("💨 El pasillo está vacío... sigues adelante.")
+            print("💨 Solo escuchas el goteo del agua... nada ocurre.")
         }
         
         showStats()
     }
     
     func showStats() {
-        print("📊 STATS: ❤️ Vida: \(player.health) | 💰 Oro: \(player.gold)")
+        print("❤️ Vida: \(player.health) | 🎒 Mochila: \(player.inventory.count) objetos")
     }
 }
 
-// --- JUGAR ---
 let game = DungeonMaster(playerName: "Carolina")
 game.explore()
 game.explore()
